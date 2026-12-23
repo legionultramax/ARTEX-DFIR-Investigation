@@ -1,0 +1,8 @@
+// DFIR-001: Compare ordinary tracking requests and SQL injection probes
+// Dataset: ARTX; timestamps UTC
+AGWAccessLogs
+| where TimeGenerated between (datetime(2026-12-06 18:46:00) .. datetime(2026-12-06 19:00:00))
+| where ClientIp == "37.27.52.19"
+| where OriginalRequestUriWithArgs startswith "/Track.aspx"
+| project TimeGenerated, HttpMethod, OriginalRequestUriWithArgs, HttpStatus, ServerStatus, SentBytes, ReceivedBytes, TransactionId
+| order by TimeGenerated asc
