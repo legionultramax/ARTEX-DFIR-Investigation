@@ -1,0 +1,7 @@
+// ARTEX vs Mizan Chain | ADX ARTX database | all timestamps UTC
+// Investigation query, not production detection without tuning.
+AzureDiagnostics
+| where TimeGenerated between (datetime(2026-12-06 19:35:00) .. datetime(2026-12-06 20:00:00))
+| where OperationName in ("SecretGet","SecretList")
+| project TimeGenerated, OperationName, ResultSignature, CallerIPAddress, requestUri_s, clientInfo_s, identity_claim_xms_mirid_s, Resource
+| order by TimeGenerated asc

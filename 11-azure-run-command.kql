@@ -1,0 +1,9 @@
+// ARTEX vs Mizan Chain | ADX ARTX database | all timestamps UTC
+// Investigation query, not production detection without tuning.
+AzureActivity
+| where TimeGenerated between (datetime(2026-12-06 19:40:00) .. datetime(2026-12-07 00:15:00))
+| where OperationNameValue contains "RUNCOMMAND"
+| where Caller == "782c556c-af34-415b-be50-660359cdeb8d"
+| extend TargetVM=tostring(split(_ResourceId,"/")[-1])
+| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), TotalEvents=count(), SuccessfulEvents=countif(ActivityStatusValue =~ "Success"), FailedEvents=countif(ActivityStatusValue =~ "Failure"), SourceIPs=make_set(CallerIpAddress) by TargetVM
+| order by FirstSeen asc

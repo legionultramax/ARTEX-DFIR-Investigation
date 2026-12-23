@@ -1,0 +1,8 @@
+// ARTEX vs Mizan Chain | ADX ARTX database | all timestamps UTC
+// Investigation query, not production detection without tuning.
+AGWAccessLogs
+| where TimeGenerated between (datetime(2026-12-06 20:00:00) .. datetime(2026-12-07 00:15:00))
+| where ClientIp == "37.27.52.19" and OriginalRequestUriWithArgs contains "f.ASHX"
+| where HttpStatus==200 and ServerStatus==200
+| top 25 by SentBytes desc
+| project TimeGenerated, OriginalRequestUriWithArgs, SentBytes, SizeMiB=round(SentBytes/1024.0/1024.0,2), TransactionId

@@ -1,0 +1,8 @@
+// ARTEX vs Mizan Chain | ADX ARTX database | all timestamps UTC
+// Investigation query, not production detection without tuning.
+DeviceProcessEvents
+| where Timestamp between (datetime(2026-12-06 20:45:00) .. datetime(2026-12-06 21:30:00))
+| where DeviceName contains "dc01"
+| where ProcessCommandLine contains "dcsync" or ProcessCommandLine contains "lsadump" or ProcessCommandLine contains "krbtgt"
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, AccountName, ProcessId, InitiatingProcessId
+| order by Timestamp asc

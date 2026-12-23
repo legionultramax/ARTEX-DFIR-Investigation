@@ -1,0 +1,8 @@
+// ARTEX vs Mizan Chain | ADX ARTX database | all timestamps UTC
+// Investigation query, not production detection without tuning.
+SecurityEvent
+| where TimeGenerated between (datetime(2026-12-06 19:14:00) .. datetime(2026-12-06 19:40:00))
+| where Computer contains "dc01" and EventID in (4624,4625,4776)
+| where Account has_any ("svc_settle","helpdesk.temp") or TargetAccount has_any ("svc_settle","helpdesk.temp")
+| project TimeGenerated, Computer, EventID, Account, TargetAccount, IpAddress, LogonType, AuthenticationPackageName, Status, Activity
+| order by TimeGenerated asc

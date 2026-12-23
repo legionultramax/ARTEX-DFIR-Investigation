@@ -1,0 +1,8 @@
+// ARTEX vs Mizan Chain | ADX ARTX database | all timestamps UTC
+// Investigation query, not production detection without tuning.
+DeviceFileEvents
+| where Timestamp between (datetime(2026-12-06 19:30:00) .. datetime(2026-12-06 20:30:00))
+| where DeviceName contains "web01"
+| where FileName endswith ".ASHX" or FileName endswith ".ashx" or FolderPath contains "CUS-777777"
+| project Timestamp, DeviceName, ActionType, FileName, FolderPath, FileSize, InitiatingProcessFileName, InitiatingProcessAccountName, SHA1
+| order by Timestamp asc

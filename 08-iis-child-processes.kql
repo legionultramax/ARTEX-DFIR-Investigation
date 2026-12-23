@@ -1,0 +1,8 @@
+// ARTEX vs Mizan Chain | ADX ARTX database | all timestamps UTC
+// Investigation query, not production detection without tuning.
+DeviceProcessEvents
+| where Timestamp between (datetime(2026-12-06 19:35:00) .. datetime(2026-12-06 19:50:00))
+| where DeviceName contains "web01" and InitiatingProcessFileName =~ "w3wp.exe"
+| where FileName in~ ("cmd.exe","powershell.exe","rundll32.exe","csc.exe")
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, AccountName, ProcessId, InitiatingProcessId
+| order by Timestamp asc

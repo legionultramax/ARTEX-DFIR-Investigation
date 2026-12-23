@@ -1,0 +1,8 @@
+// ARTEX vs Mizan Chain | ADX ARTX database | all timestamps UTC
+// Investigation query, not production detection without tuning.
+Event
+| where TimeGenerated between (datetime(2026-12-06 19:15:00) .. datetime(2026-12-06 19:35:00))
+| where Computer contains "dc01" and EventID == 1644
+| where RenderedDescription contains "10.10.1.30"
+| project TimeGenerated, RenderedDescription
+| order by TimeGenerated asc

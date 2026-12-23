@@ -1,8 +1,7 @@
-// DFIR-001: First 30 requests from the attacker-associated IP
-// Dataset: ARTX; timestamps UTC
+// ARTEX vs Mizan Chain | ADX ARTX database | all timestamps UTC
+// Investigation query, not production detection without tuning.
 AGWAccessLogs
 | where TimeGenerated between (datetime(2026-12-06 18:40:00) .. datetime(2026-12-06 19:00:00))
 | where ClientIp == "37.27.52.19"
-| project TimeGenerated, ClientIp, HttpMethod, OriginalRequestUriWithArgs, HttpStatus, ServerStatus, UserAgent, ReceivedBytes, SentBytes, TransactionId
+| project TimeGenerated, ClientIp, HttpMethod, OriginalRequestUriWithArgs, HttpStatus, ServerStatus, UserAgent, SentBytes, TransactionId
 | order by TimeGenerated asc
-| take 30

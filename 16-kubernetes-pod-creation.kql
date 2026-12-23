@@ -1,0 +1,9 @@
+// ARTEX vs Mizan Chain | ADX ARTX database | all timestamps UTC
+// Investigation query, not production detection without tuning.
+Syslog
+| where TimeGenerated between (datetime(2026-12-06 23:30:00) .. datetime(2026-12-06 23:45:00))
+| where ProcessName == "kube-audit"
+| extend A=parse_json(SyslogMessage)
+| where tostring(A.objectRef.name) == "pentest-hijack-check"
+| project TimeGenerated, Verb=tostring(A.verb), Username=tostring(A.user.username), SourceIPs=tostring(A.sourceIPs), ResponseCode=toint(A.responseStatus.code), AuditLevel=tostring(A.level)
+| order by TimeGenerated asc
