@@ -1,0 +1,11 @@
+UTC,Stage,Source,Status
+"2026-12-06 18:46:01","Web reconnaissance and SQL injection","AGWAccessLogs","See chapter 01 for evidence limits"
+"2026-12-06 19:11:21","PostgreSQL command execution on lnx01","AGWAccessLogs; DeviceProcessEvents","See chapter 02 for evidence limits"
+"2026-12-06 19:14:48","Kubernetes service-account and secret access","Syslog; DeviceProcessEvents","See chapter 03 for evidence limits"
+"2026-12-06 19:22:41","Domain authentication and LDAP enumeration","SecurityEvent; Event","See chapter 04 for evidence limits"
+"2026-12-06 19:35:59","ASP.NET handlers, IIS execution and IMDS probing","DeviceFileEvents; DeviceProcessEvents; AGWAccessLogs","See chapter 05 for evidence limits"
+"2026-12-06 19:39:39","Managed identity, Key Vault and Azure Run Command","AzureDiagnostics; AzureActivity; DeviceProcessEvents","See chapter 06 for evidence limits"
+"2026-12-06 20:25:00","AD CS, Kerberos, credential extraction and password reset","SecurityEvent; Event; DeviceProcessEvents; DeviceFileEvents","See chapter 07 for evidence limits"
+"2026-12-06 20:59:36","Entra identity compromise and application changes","SigninLogs; AuditLogs; EntraIdSpnSignInEvents","See chapter 08 for evidence limits"
+"2026-12-06 23:32:21","Kubernetes pod creation and image-poisoning question","Syslog","See chapter 09 for evidence limits"
+"2026-12-06 20:16:24","Sensitive collection and HTTP exfiltration","AGWAccessLogs; SecurityEvent; DeviceFileEvents","See chapter 10 for evidence limits"
