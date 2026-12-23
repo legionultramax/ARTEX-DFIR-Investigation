@@ -1,4 +1,4 @@
-# ARTEX vs Mizan Chain: An Independent DFIR Investigation
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/12061d5d-6b79-4448-ad66-590c32acc614" /># ARTEX vs Mizan Chain: An Independent DFIR Investigation
 
 **Evidence-driven intrusion reconstruction | KQL | Microsoft Sentinel and Defender XDR | Azure | Entra ID | Active Directory | Kubernetes**
 
